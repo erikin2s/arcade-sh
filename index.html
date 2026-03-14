@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arcade Shooter - Jogo de Tiro Espacial</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#00ff88">
+</head>
+<body>
+  <!-- Tela Menu Principal -->
+  <div id="menuScreen" class="screen active">
+    <div class="menu-container">
+      <h1>🚀 ARCADE SHOOTER</h1>
+      <p>Jogo de tiro estilo arcade profissional</p>
+      <div class="menu-buttons">
+        <button id="playBtn" class="btn primary large">JOGAR</button>
+        <button id="howToPlayBtn" class="btn secondary">Como Jogar</button>
+        <button id="settingsBtn" class="btn secondary">Configurações</button>
+      </div>
+      <div id="highScore">Maior Pontuação: <span id="highScoreValue">0</span></div>
+    </div>
+  </div>
+
+  <!-- Tela Como Jogar -->
+  <div id="howToPlayScreen" class="screen">
+    <div class="menu-container">
+      <h2>📖 Como Jogar</h2>
+      <div class="controls-info">
+        <div class="controls-section">
+          <h3>PC / Notebook</h3>
+          <div class="keys">
+            <span>WASD</span> ou <span>SETAS</span> - Mover<br>
+            <span>ESPAÇO</span> - Atirar
+          </div>
+        </div>
+        <div class="controls-section">
+          <h3>Smartphone</h3>
+          <div class="mobile-controls-preview">
+            <div class="joystick-placeholder">Joystick Virtual</div>
+            <div class="fire-placeholder">Tiro</div>
+          </div>
+          <p>Touch intuitivo!</p>
+        </div>
+      </div>
+      <div class="menu-buttons">
+        <button id="backToMenuBtn" class="btn primary">Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tela Configurações -->
+  <div id="settingsScreen" class="screen">
+    <div class="menu-container">
+      <h2>⚙️ Configurações</h2>
+      <div class="settings-group">
+        <label>Som: <input type="range" id="volumeSlider" min="0" max="100" value="80"></label>
+        <label>Sons de Efeito: <input type="checkbox" id="sfxToggle" checked></label>
+        <label>Música: <input type="checkbox" id="musicToggle" checked></label>
+      </div>
+      <div class="menu-buttons">
+        <button id="settingsBackBtn" class="btn primary">Voltar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container do Jogo -->
+  <div id="gameScreen" class="screen">
+    <div id="gameContainer">
+      <canvas id="gameCanvas" width="1280" height="720"></canvas>
+      
+      <!-- HUD Overlay -->
+      <div id="hud">
+        <div id="score">PONTOS: 0</div>
+        <div id="lives">VIDAS: 3</div>
+        <div id="time">TEMPO: 0s</div>
+        <div id="wave">ONDA: 1</div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="overlay">
+        <div class="overlay-content">
+          <h2>⏸️ PAUSADO</h2>
+          <p>Pressione ESC ou P para continuar</p>
+          <button id="resumeBtn" class="btn primary">Continuar</button>
+          <button id="menuBtn" class="btn secondary">Menu Principal</button>
+        </div>
+      </div>
+
+      <!-- Game Over Overlay -->
+      <div id="gameOverOverlay" class="overlay">
+        <div class="overlay-content">
+          <h2>💥 GAME OVER</h2>
+          <div id="finalStats">
+            <div>Pontuação Final: <span id="finalScore">0</span></div>
+            <div>Tempo Sobrevivido: <span id="finalTime">0</span>s</div>
+            <div>Onda Alcançada: <span id="finalWave">1</span></div>
+          </div>
+          <button id="restartBtn" class="btn primary">Jogar Novamente</button>
+          <button id="menuFromGameOverBtn" class="btn secondary">Menu Principal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles Mobile -->
+    <div id="mobileControls">
+      <div id="joystickContainer">
+        <div id="joystick"></div>
+      </div>
+      <div id="fireButton" class="fire-btn">🔥</div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
+
