@@ -43,6 +43,9 @@ npx vercel
 - **iOS/Safari**: Compartilhar > "Adicionar à Tela Inicial"
 - **Windows/Edge**: Menu ⋮ > Apps > "Instalar este site"
 
+
+## LINK DO JOGO : https://erikin2s.github.io/arcade-sh/
+
 ## ⚙️ Configurar Dificuldade/Velocidade
 
 Em `game.js`:
